@@ -1,0 +1,25 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+
+  &__content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+
+    // 다운로드 페이지: 스크롤 비활성화 (한 화면에 고정)
+    &--fixed {
+      overflow-y: hidden;
+    }
+  }
+
+  // 탭 페이지: 전환 시 부드럽게 위로 페이드인
+  &__page {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    animation: fade-in-up 0.34s var(--ease) both;
+  }
+}

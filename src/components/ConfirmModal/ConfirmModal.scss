@@ -1,0 +1,87 @@
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: rgba(0, 0, 0, 0.62);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  animation: fade-in 0.16s var(--ease);
+
+  &__box {
+    width: 100%;
+    max-width: 330px;
+    padding: 1.6rem 1.35rem 1.15rem;
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-lg);
+    animation: modal-pop 0.2s var(--ease);
+  }
+
+  &__title {
+    margin: 0 0 0.55rem;
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+
+  &__message {
+    margin: 0 0 1.3rem;
+    color: var(--color-text);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 0.6rem;
+  }
+
+  &__btn {
+    flex: 1;
+    padding: 0.8rem;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.12s var(--ease), filter 0.16s var(--ease), background 0.16s var(--ease);
+
+    &:active {
+      transform: scale(0.98);
+    }
+
+    &--cancel {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--color-text);
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.12);
+      }
+    }
+
+    &--confirm {
+      background: var(--color-accent);
+      color: #fff;
+
+      &:hover {
+        filter: brightness(1.06);
+      }
+    }
+  }
+}
+
+@keyframes modal-pop {
+  from {
+    transform: scale(0.92);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

@@ -1,0 +1,64 @@
+.bottom-nav {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  background: rgba(18, 21, 32, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--color-border);
+  // 하단 홈 인디케이터 영역만큼 추가 여백
+  padding-bottom: env(safe-area-inset-bottom);
+
+  &__item {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.05rem 0.25rem;
+    border: none;
+    background: transparent;
+    color: var(--color-text-dim);
+    cursor: pointer;
+    transition: color 0.2s var(--ease);
+
+    // 활성 탭 상단의 그라데이션 인디케이터
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 26px;
+      height: 3px;
+      border-radius: 0 0 3px 3px;
+      background: var(--gradient-brand);
+      transform: translateX(-50%) scaleX(0);
+      transform-origin: center;
+      transition: transform 0.28s var(--ease);
+    }
+
+    &--active {
+      color: var(--color-text);
+
+      &::before {
+        transform: translateX(-50%) scaleX(1);
+      }
+    }
+
+    &:active {
+      transform: scale(0.96);
+    }
+  }
+
+  &__label {
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    transition: transform 0.2s var(--ease);
+  }
+
+  &__item--active &__label {
+    transform: translateY(-1px);
+  }
+}

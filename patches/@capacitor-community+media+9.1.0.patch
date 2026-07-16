@@ -1,0 +1,38 @@
+diff --git a/node_modules/@capacitor-community/media/ios/Sources/MediaPlugin/MediaPlugin.swift b/node_modules/@capacitor-community/media/ios/Sources/MediaPlugin/MediaPlugin.swift
+index 469c5ea..edd12e6 100644
+--- a/node_modules/@capacitor-community/media/ios/Sources/MediaPlugin/MediaPlugin.swift
++++ b/node_modules/@capacitor-community/media/ios/Sources/MediaPlugin/MediaPlugin.swift
+@@ -205,7 +205,12 @@ public class MediaPlugin: CAPPlugin, CAPBridgedPlugin {
+                 var createdIdentifer = ""
+                 PHPhotoLibrary.shared().performChanges({
+                     let creationRequest = PHAssetCreationRequest.forAsset()
+-                    creationRequest.addResource(with: .photo, data: imageData as Data, options: .none)
++                    let photoOptions = PHAssetResourceCreationOptions()
++                    let photoBase = call.getString("fileName") ?? NSUUID().uuidString
++                    var photoExt = "jpg"
++                    if [UInt8](imageData.prefix(2)) == [0x89, 0x50] { photoExt = "png" }
++                    photoOptions.originalFilename = "\(photoBase).\(photoExt)"
++                    creationRequest.addResource(with: .photo, data: imageData as Data, options: photoOptions)
+                     createdIdentifer = creationRequest.placeholderForCreatedAsset!.localIdentifier
+ 
+                     if let collection = targetCollection {
+@@ -267,7 +272,8 @@ public class MediaPlugin: CAPPlugin, CAPBridgedPlugin {
+                     let mimeType = metadata.replacingOccurrences(of: "data:", with: "").components(separatedBy: ";")[0]
+                     
+                     if let ext = self.getExtensionFromMime(mimeType) {
+-                        let fileName = "\(NSUUID().uuidString).\(ext)"
++                        let baseName = call.getString("fileName") ?? NSUUID().uuidString
++                        let fileName = "\(baseName).\(ext)"
+                         let tempPath = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent(fileName)
+                         if let decodedData = Data(base64Encoded: parts[1]) {
+                             try? decodedData.write(to: tempPath)
+@@ -307,7 +313,8 @@ public class MediaPlugin: CAPPlugin, CAPBridgedPlugin {
+                         }
+                         
+                         if let ext = resolvedExt {
+-                            let fileName = "\(NSUUID().uuidString).\(ext)"
++                            let baseName = call.getString("fileName") ?? NSUUID().uuidString
++                            let fileName = "\(baseName).\(ext)"
+                             let finalTempURL = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent(fileName)
+                             try? FileManager.default.moveItem(at: tempLocalUrl, to: finalTempURL)
+                             fileURL = finalTempURL
